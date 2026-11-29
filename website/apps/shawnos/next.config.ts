@@ -21,6 +21,23 @@ const nextConfig: NextConfig = {
       },
     ]
   },
+  async headers() {
+    return [
+      {
+        source: '/downloads/gtm-engineer-hiring-kit_2026-11-29.xlsx',
+        headers: [
+          {
+            key: 'Content-Type',
+            value: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+          },
+          {
+            key: 'Content-Disposition',
+            value: 'attachment; filename="gtm-engineer-hiring-kit_2026-11-29.xlsx"',
+          },
+        ],
+      },
+    ]
+  },
   async redirects() {
     return [
       {
