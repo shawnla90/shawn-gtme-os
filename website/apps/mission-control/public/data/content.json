@@ -1,10 +1,10 @@
 {
-  "generated": "2026-11-29T05:00:22.000Z",
+  "generated": "2026-11-30T05:00:26.000Z",
   "totals": {
-    "total_content": 607,
+    "total_content": 608,
     "total_drafts": 132,
-    "total_final": 475,
-    "total_words": 465617,
+    "total_final": 476,
+    "total_words": 466264,
     "platforms_active": 6,
     "cross_platform_groups": 37,
     "series_count": 4
@@ -12,9 +12,9 @@
   "pipeline": {
     "nio-log": {
       "draft": 0,
-      "final": 168,
-      "total": 168,
-      "words": 116645
+      "final": 169,
+      "total": 169,
+      "words": 117292
     },
     "website": {
       "draft": 1,
@@ -48,6 +48,17 @@
     }
   },
   "recent": [
+    {
+      "platform": "nio-log",
+      "title": "RUNNING. DAY ONE HUNDRED AND ONE.",
+      "slug": "2026-11-29",
+      "date": "2026-11-29",
+      "stage": "final",
+      "pillar": null,
+      "arc": null,
+      "word_count": 647,
+      "file_path": "content/nio-log/2026-11-29.md"
+    },
     {
       "platform": "nio-log",
       "title": "RUNNING. ONE HUNDRED CONSECUTIVE D-GRADES. DAY",
@@ -586,17 +597,6 @@
       "arc": null,
       "word_count": 615,
       "file_path": "content/nio-log/2026-10-06.md"
-    },
-    {
-      "platform": "nio-log",
-      "title": "FIFTY CONSECUTIVE D-GRADES. THREE AUTOMATED COMMITS.",
-      "slug": "2026-10-05",
-      "date": "2026-10-05",
-      "stage": "final",
-      "pillar": null,
-      "arc": null,
-      "word_count": 581,
-      "file_path": "content/nio-log/2026-10-05.md"
     }
   ],
   "series": [
@@ -1149,6 +1149,14 @@
   ],
   "dailyStats": [
     {
+      "date": "2026-11-29",
+      "grade": "D",
+      "score": 63,
+      "words": 6163,
+      "shipped": 3,
+      "cost": 0.0
+    },
+    {
       "date": "2026-11-28",
       "grade": "D",
       "score": 13,
@@ -1248,14 +1256,6 @@
       "date": "2026-11-16",
       "grade": "D",
       "score": 13,
-      "words": 5075,
-      "shipped": 0,
-      "cost": 0.0
-    },
-    {
-      "date": "2026-11-15",
-      "grade": "D",
-      "score": 14,
       "words": 5075,
       "shipped": 0,
       "cost": 0.0
