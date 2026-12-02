@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-02T12:00:06.598386+00:00",
+  "last_updated": "2026-12-02T22:30:07.206310+00:00",
   "runs": {
     "morning": {
       "agent": "crypto-signal",
@@ -69,6 +69,75 @@
       "disclaimer": "AI-generated analysis for informational purposes only. Not financial advice. Human reviews all signals before any action. No automated trading.",
       "model": "rule-based-v1",
       "period": "morning"
+    },
+    "evening": {
+      "agent": "crypto-signal",
+      "timestamp": "2026-12-02T22:30:07.206310+00:00",
+      "date": "2026-12-02",
+      "test_mode": false,
+      "market_snapshot": {
+        "btc_dominance_pct": 0,
+        "total_market_cap_usd": 0,
+        "fear_greed_index": 12,
+        "fear_greed_label": "Extreme Fear",
+        "assets": {
+          "BTC": {
+            "price_usd": 59238,
+            "change_24h_pct": -1.64,
+            "market_cap_usd": 1191967003489.0
+          },
+          "ETH": {
+            "price_usd": 1660.35,
+            "change_24h_pct": -0.94,
+            "market_cap_usd": 203026720379.0
+          },
+          "SOL": {
+            "price_usd": 71.56,
+            "change_24h_pct": -1.93,
+            "market_cap_usd": 42415335565.0
+          }
+        }
+      },
+      "signals": [
+        {
+          "asset": "BTC",
+          "price_usd": 59238,
+          "change_24h_pct": -1.64,
+          "action": "watch",
+          "confidence": 0.45,
+          "reasoning": [
+            "extreme fear (12)"
+          ]
+        },
+        {
+          "asset": "ETH",
+          "price_usd": 1660.35,
+          "change_24h_pct": -0.94,
+          "action": "watch",
+          "confidence": 0.45,
+          "reasoning": [
+            "extreme fear (12)"
+          ]
+        },
+        {
+          "asset": "SOL",
+          "price_usd": 71.56,
+          "change_24h_pct": -1.93,
+          "action": "watch",
+          "confidence": 0.45,
+          "reasoning": [
+            "extreme fear (12)"
+          ]
+        }
+      ],
+      "reddit_sentiment": {
+        "post_count": 0,
+        "avg_score": 0,
+        "top_topics": []
+      },
+      "disclaimer": "AI-generated analysis for informational purposes only. Not financial advice. Human reviews all signals before any action. No automated trading.",
+      "model": "rule-based-v1",
+      "period": "evening"
     }
   }
 }
