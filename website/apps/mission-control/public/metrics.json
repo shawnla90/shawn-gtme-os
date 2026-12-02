@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T05:07:26.068Z",
+  "generated": "2026-12-02T05:07:23.748Z",
   "system": {
     "status": "online",
     "uptime": "live",
@@ -12,7 +12,7 @@
   },
   "calendar": [
     {
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "events": [
         {
           "time": "8:00 AM",
@@ -82,7 +82,7 @@
     }
   ],
   "telemetry": {
-    "calendarEvents": 11,
+    "calendarEvents": 10,
     "tasksTracked": 0,
     "teamMembers": 4
   }
