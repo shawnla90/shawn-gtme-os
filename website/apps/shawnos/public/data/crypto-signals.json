@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-03T12:00:06.317096+00:00",
+  "last_updated": "2026-12-03T22:30:07.420675+00:00",
   "runs": {
     "morning": {
       "agent": "crypto-signal",
@@ -75,6 +75,77 @@
       "disclaimer": "AI-generated analysis for informational purposes only. Not financial advice. Human reviews all signals before any action. No automated trading.",
       "model": "rule-based-v1",
       "period": "morning"
+    },
+    "evening": {
+      "agent": "crypto-signal",
+      "timestamp": "2026-12-03T22:30:07.420675+00:00",
+      "date": "2026-12-03",
+      "test_mode": false,
+      "market_snapshot": {
+        "btc_dominance_pct": 55.6,
+        "total_market_cap_usd": 1942519387252.0,
+        "fear_greed_index": 13,
+        "fear_greed_label": "Extreme Fear",
+        "assets": {
+          "BTC": {
+            "price_usd": 53865,
+            "change_24h_pct": -9.0,
+            "market_cap_usd": 1083404934320.0
+          },
+          "ETH": {
+            "price_usd": 1639.56,
+            "change_24h_pct": -1.19,
+            "market_cap_usd": 200534542802.0
+          },
+          "SOL": {
+            "price_usd": 70.39,
+            "change_24h_pct": -1.51,
+            "market_cap_usd": 41733484823.0
+          }
+        }
+      },
+      "signals": [
+        {
+          "asset": "BTC",
+          "price_usd": 53865,
+          "change_24h_pct": -9.0,
+          "action": "consider_buy",
+          "confidence": 0.7,
+          "reasoning": [
+            "extreme fear (13)",
+            "24h drop -9.0%",
+            "fear + dip convergence"
+          ]
+        },
+        {
+          "asset": "ETH",
+          "price_usd": 1639.56,
+          "change_24h_pct": -1.19,
+          "action": "watch",
+          "confidence": 0.45,
+          "reasoning": [
+            "extreme fear (13)"
+          ]
+        },
+        {
+          "asset": "SOL",
+          "price_usd": 70.39,
+          "change_24h_pct": -1.51,
+          "action": "watch",
+          "confidence": 0.45,
+          "reasoning": [
+            "extreme fear (13)"
+          ]
+        }
+      ],
+      "reddit_sentiment": {
+        "post_count": 0,
+        "avg_score": 0,
+        "top_topics": []
+      },
+      "disclaimer": "AI-generated analysis for informational purposes only. Not financial advice. Human reviews all signals before any action. No automated trading.",
+      "model": "rule-based-v1",
+      "period": "evening"
     }
   }
 }
