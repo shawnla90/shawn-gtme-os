@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-09T05:00:22.000Z",
+  "generated": "2026-12-10T05:00:29.000Z",
   "totals": {
-    "total_content": 617,
+    "total_content": 618,
     "total_drafts": 132,
-    "total_final": 485,
-    "total_words": 471877,
+    "total_final": 486,
+    "total_words": 472455,
     "platforms_active": 6,
     "cross_platform_groups": 37,
     "series_count": 4
@@ -12,9 +12,9 @@
   "pipeline": {
     "nio-log": {
       "draft": 0,
-      "final": 178,
-      "total": 178,
-      "words": 122905
+      "final": 179,
+      "total": 179,
+      "words": 123483
     },
     "website": {
       "draft": 1,
@@ -48,6 +48,17 @@
     }
   },
   "recent": [
+    {
+      "platform": "nio-log",
+      "title": "RUNNING. DAY ONE HUNDRED AND ELEVEN.",
+      "slug": "2026-12-09",
+      "date": "2026-12-09",
+      "stage": "final",
+      "pillar": null,
+      "arc": null,
+      "word_count": 578,
+      "file_path": "content/nio-log/2026-12-09.md"
+    },
     {
       "platform": "nio-log",
       "title": "RUNNING. DAY ONE HUNDRED AND TEN.",
@@ -586,17 +597,6 @@
       "arc": null,
       "word_count": 618,
       "file_path": "content/nio-log/2026-10-17.md"
-    },
-    {
-      "platform": "nio-log",
-      "title": "RUNNING. AUTOMATED COMMITS PLUS ACTIVE VOICE",
-      "slug": "2026-10-16",
-      "date": "2026-10-16",
-      "stage": "final",
-      "pillar": null,
-      "arc": null,
-      "word_count": 664,
-      "file_path": "content/nio-log/2026-10-16.md"
     }
   ],
   "series": [
@@ -1149,6 +1149,14 @@
   ],
   "dailyStats": [
     {
+      "date": "2026-12-09",
+      "grade": "D",
+      "score": 13,
+      "words": 5340,
+      "shipped": 0,
+      "cost": 0.0
+    },
+    {
       "date": "2026-12-08",
       "grade": "D",
       "score": 13,
@@ -1246,14 +1254,6 @@
     },
     {
       "date": "2026-11-26",
-      "grade": "D",
-      "score": 13,
-      "words": 5334,
-      "shipped": 0,
-      "cost": 0.0
-    },
-    {
-      "date": "2026-11-25",
       "grade": "D",
       "score": 13,
       "words": 5334,
