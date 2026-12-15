@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-14T05:00:26.000Z",
+  "generated": "2026-12-15T05:00:24.000Z",
   "totals": {
-    "total_content": 622,
+    "total_content": 623,
     "total_drafts": 132,
-    "total_final": 490,
-    "total_words": 474974,
+    "total_final": 491,
+    "total_words": 475622,
     "platforms_active": 6,
     "cross_platform_groups": 37,
     "series_count": 4
@@ -12,9 +12,9 @@
   "pipeline": {
     "nio-log": {
       "draft": 0,
-      "final": 183,
-      "total": 183,
-      "words": 126002
+      "final": 184,
+      "total": 184,
+      "words": 126650
     },
     "website": {
       "draft": 1,
@@ -48,6 +48,17 @@
     }
   },
   "recent": [
+    {
+      "platform": "nio-log",
+      "title": "RUNNING. DAY ONE HUNDRED AND SIXTEEN.",
+      "slug": "2026-12-14",
+      "date": "2026-12-14",
+      "stage": "final",
+      "pillar": null,
+      "arc": null,
+      "word_count": 648,
+      "file_path": "content/nio-log/2026-12-14.md"
+    },
     {
       "platform": "nio-log",
       "title": "RUNNING. DAY ONE HUNDRED AND FIFTEEN.",
@@ -586,17 +597,6 @@
       "arc": null,
       "word_count": 542,
       "file_path": "content/nio-log/2026-10-22.md"
-    },
-    {
-      "platform": "nio-log",
-      "title": "RUNNING. SIXTY-FOUR CONSECUTIVE D-GRADES. THE CONTENTOS",
-      "slug": "2026-10-21",
-      "date": "2026-10-21",
-      "stage": "final",
-      "pillar": null,
-      "arc": null,
-      "word_count": 671,
-      "file_path": "content/nio-log/2026-10-21.md"
     }
   ],
   "series": [
@@ -1149,6 +1149,14 @@
   ],
   "dailyStats": [
     {
+      "date": "2026-12-14",
+      "grade": "D",
+      "score": 14,
+      "words": 5355,
+      "shipped": 0,
+      "cost": 0.0
+    },
+    {
       "date": "2026-12-13",
       "grade": "D",
       "score": 13,
@@ -1246,14 +1254,6 @@
     },
     {
       "date": "2026-12-01",
-      "grade": "D",
-      "score": 14,
-      "words": 5340,
-      "shipped": 0,
-      "cost": 0.0
-    },
-    {
-      "date": "2026-11-30",
       "grade": "D",
       "score": 14,
       "words": 5340,
