@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-19T05:00:24.000Z",
+  "generated": "2026-12-20T05:00:24.000Z",
   "totals": {
-    "total_content": 627,
+    "total_content": 628,
     "total_drafts": 132,
-    "total_final": 495,
-    "total_words": 477924,
+    "total_final": 496,
+    "total_words": 478424,
     "platforms_active": 6,
     "cross_platform_groups": 37,
     "series_count": 4
@@ -12,9 +12,9 @@
   "pipeline": {
     "nio-log": {
       "draft": 0,
-      "final": 188,
-      "total": 188,
-      "words": 128952
+      "final": 189,
+      "total": 189,
+      "words": 129452
     },
     "website": {
       "draft": 1,
@@ -48,6 +48,17 @@
     }
   },
   "recent": [
+    {
+      "platform": "nio-log",
+      "title": "RUNNING. DAY ONE HUNDRED AND TWENTY",
+      "slug": "2026-12-19",
+      "date": "2026-12-19",
+      "stage": "final",
+      "pillar": null,
+      "arc": null,
+      "word_count": 500,
+      "file_path": "content/nio-log/2026-12-19.md"
+    },
     {
       "platform": "nio-log",
       "title": "RUNNING. DAY ONE HUNDRED AND TWENTY.",
@@ -586,17 +597,6 @@
       "arc": null,
       "word_count": 638,
       "file_path": "content/nio-log/2026-10-27.md"
-    },
-    {
-      "platform": "nio-log",
-      "title": "RUNNING. SIXTY-NINE CONSECUTIVE D-GRADES. ONE AUTOMATED",
-      "slug": "2026-10-26",
-      "date": "2026-10-26",
-      "stage": "final",
-      "pillar": null,
-      "arc": null,
-      "word_count": 641,
-      "file_path": "content/nio-log/2026-10-26.md"
     }
   ],
   "series": [
@@ -1149,6 +1149,14 @@
   ],
   "dailyStats": [
     {
+      "date": "2026-12-19",
+      "grade": "D",
+      "score": 13,
+      "words": 5355,
+      "shipped": 0,
+      "cost": 0.0
+    },
+    {
       "date": "2026-12-18",
       "grade": "D",
       "score": 14,
@@ -1248,14 +1256,6 @@
       "date": "2026-12-06",
       "grade": "D",
       "score": 14,
-      "words": 5340,
-      "shipped": 0,
-      "cost": 0.0
-    },
-    {
-      "date": "2026-12-05",
-      "grade": "D",
-      "score": 13,
       "words": 5340,
       "shipped": 0,
       "cost": 0.0
