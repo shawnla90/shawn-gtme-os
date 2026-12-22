@@ -1,6 +1,50 @@
 {
-  "generated": "2026-12-21T05:06:41.914Z",
+  "generated": "2026-12-22T05:06:44.872Z",
   "events": [
+    {
+      "id": "commit-d154821",
+      "title": "chore(crypto): evening signal update 2026-12-21",
+      "type": "system",
+      "datetime": "2026-12-21T17:30:12-05:00",
+      "status": "completed",
+      "description": "chore(crypto): evening signal update 2026-12-21",
+      "metadata": {
+        "commitHash": "d154821"
+      }
+    },
+    {
+      "id": "commit-faff189",
+      "title": "feat: nio.log 2026-12-21 — automated daily post",
+      "type": "milestone",
+      "datetime": "2026-12-21T08:01:15-05:00",
+      "status": "completed",
+      "description": "feat: nio.log 2026-12-21 — automated daily post",
+      "metadata": {
+        "commitHash": "faff189"
+      }
+    },
+    {
+      "id": "commit-30fc972",
+      "title": "chore(crypto): morning signal update 2026-12-21",
+      "type": "system",
+      "datetime": "2026-12-21T07:00:20-05:00",
+      "status": "completed",
+      "description": "chore(crypto): morning signal update 2026-12-21",
+      "metadata": {
+        "commitHash": "30fc972"
+      }
+    },
+    {
+      "id": "commit-196dd94",
+      "title": "chore: daily tracker scan 2026-12-20",
+      "type": "system",
+      "datetime": "2026-12-21T00:06:42-05:00",
+      "status": "completed",
+      "description": "chore: daily tracker scan 2026-12-20",
+      "metadata": {
+        "commitHash": "196dd94"
+      }
+    },
     {
       "id": "commit-dc08c0f",
       "title": "chore(crypto): evening signal update 2026-12-20",
@@ -33,68 +77,13 @@
       "metadata": {
         "commitHash": "8bd2a32"
       }
-    },
-    {
-      "id": "commit-53d1d95",
-      "title": "chore: daily tracker scan 2026-12-19",
-      "type": "system",
-      "datetime": "2026-12-20T00:06:41-05:00",
-      "status": "completed",
-      "description": "chore: daily tracker scan 2026-12-19",
-      "metadata": {
-        "commitHash": "53d1d95"
-      }
-    },
-    {
-      "id": "commit-cfbe665",
-      "title": "chore(crypto): evening signal update 2026-12-19",
-      "type": "system",
-      "datetime": "2026-12-19T17:30:12-05:00",
-      "status": "completed",
-      "description": "chore(crypto): evening signal update 2026-12-19",
-      "metadata": {
-        "commitHash": "cfbe665"
-      }
-    },
-    {
-      "id": "commit-5858e53",
-      "title": "feat: nio.log 2026-12-19 — automated daily post",
-      "type": "milestone",
-      "datetime": "2026-12-19T08:00:53-05:00",
-      "status": "completed",
-      "description": "feat: nio.log 2026-12-19 — automated daily post",
-      "metadata": {
-        "commitHash": "5858e53"
-      }
-    },
-    {
-      "id": "commit-3b8268e",
-      "title": "chore(crypto): morning signal update 2026-12-19",
-      "type": "system",
-      "datetime": "2026-12-19T07:00:13-05:00",
-      "status": "completed",
-      "description": "chore(crypto): morning signal update 2026-12-19",
-      "metadata": {
-        "commitHash": "3b8268e"
-      }
-    },
-    {
-      "id": "commit-4be911e",
-      "title": "chore: daily tracker scan 2026-12-18",
-      "type": "system",
-      "datetime": "2026-12-19T00:06:44-05:00",
-      "status": "completed",
-      "description": "chore: daily tracker scan 2026-12-18",
-      "metadata": {
-        "commitHash": "4be911e"
-      }
     }
   ],
   "stats": {
-    "totalEvents": 8,
-    "completedEvents": 8,
+    "totalEvents": 7,
+    "completedEvents": 7,
     "scheduledEvents": 0,
-    "deploymentsThisWeek": 8,
+    "deploymentsThisWeek": 7,
     "upcomingCronJobs": 0
   }
 }
