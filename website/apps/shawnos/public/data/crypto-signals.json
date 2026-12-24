@@ -1,63 +1,63 @@
 {
-  "last_updated": "2026-12-23T22:30:07.223270+00:00",
+  "last_updated": "2026-12-24T12:00:06.033555+00:00",
   "runs": {
     "morning": {
       "agent": "crypto-signal",
-      "timestamp": "2026-12-23T12:00:02.051650+00:00",
-      "date": "2026-12-23",
+      "timestamp": "2026-12-24T12:00:06.033555+00:00",
+      "date": "2026-12-24",
       "test_mode": false,
       "market_snapshot": {
-        "btc_dominance_pct": 53.92,
-        "total_market_cap_usd": 1758222779550.0,
-        "fear_greed_index": 10,
+        "btc_dominance_pct": 54.06,
+        "total_market_cap_usd": 1793113693503.0,
+        "fear_greed_index": 13,
         "fear_greed_label": "Extreme Fear",
         "assets": {
           "BTC": {
-            "price_usd": 47201,
-            "change_24h_pct": 4.37,
-            "market_cap_usd": 949711361128.0
+            "price_usd": 48277,
+            "change_24h_pct": 2.28,
+            "market_cap_usd": 971549722681.0
           },
           "ETH": {
-            "price_usd": 1518.24,
-            "change_24h_pct": 3.53,
-            "market_cap_usd": 185678181023.0
+            "price_usd": 1562.11,
+            "change_24h_pct": 2.88,
+            "market_cap_usd": 191096808328.0
           },
           "SOL": {
-            "price_usd": 59.03,
-            "change_24h_pct": 2.96,
-            "market_cap_usd": 35205823409.0
+            "price_usd": 60.45,
+            "change_24h_pct": 2.43,
+            "market_cap_usd": 36058849805.0
           }
         }
       },
       "signals": [
         {
           "asset": "BTC",
-          "price_usd": 47201,
-          "change_24h_pct": 4.37,
+          "price_usd": 48277,
+          "change_24h_pct": 2.28,
           "action": "watch",
           "confidence": 0.45,
           "reasoning": [
-            "extreme fear (10)"
+            "extreme fear (13)"
           ]
         },
         {
           "asset": "ETH",
-          "price_usd": 1518.24,
-          "change_24h_pct": 3.53,
+          "price_usd": 1562.11,
+          "change_24h_pct": 2.88,
           "action": "watch",
           "confidence": 0.45,
           "reasoning": [
-            "extreme fear (10)"
+            "extreme fear (13)"
           ]
         },
         {
           "asset": "SOL",
-          "price_usd": 59.03,
-          "change_24h_pct": 2.96,
+          "price_usd": 60.45,
+          "change_24h_pct": 2.43,
           "action": "watch",
           "confidence": 0.45,
           "reasoning": [
-            "extreme fear (10)"
+            "extreme fear (13)"
           ]
         }
       ],
@@ -69,75 +69,6 @@
       "disclaimer": "AI-generated analysis for informational purposes only. Not financial advice. Human reviews all signals before any action. No automated trading.",
       "model": "rule-based-v1",
       "period": "morning"
-    },
-    "evening": {
-      "agent": "crypto-signal",
-      "timestamp": "2026-12-23T22:30:07.223270+00:00",
-      "date": "2026-12-23",
-      "test_mode": false,
-      "market_snapshot": {
-        "btc_dominance_pct": 53.73,
-        "total_market_cap_usd": 1758329884936.0,
-        "fear_greed_index": 10,
-        "fear_greed_label": "Extreme Fear",
-        "assets": {
-          "BTC": {
-            "price_usd": 47121,
-            "change_24h_pct": -3.45,
-            "market_cap_usd": 948278230007.0
-          },
-          "ETH": {
-            "price_usd": 1525.21,
-            "change_24h_pct": -2.81,
-            "market_cap_usd": 186588911892.0
-          },
-          "SOL": {
-            "price_usd": 59.16,
-            "change_24h_pct": -4.15,
-            "market_cap_usd": 35302991092.0
-          }
-        }
-      },
-      "signals": [
-        {
-          "asset": "BTC",
-          "price_usd": 47121,
-          "change_24h_pct": -3.45,
-          "action": "watch",
-          "confidence": 0.45,
-          "reasoning": [
-            "extreme fear (10)"
-          ]
-        },
-        {
-          "asset": "ETH",
-          "price_usd": 1525.21,
-          "change_24h_pct": -2.81,
-          "action": "watch",
-          "confidence": 0.45,
-          "reasoning": [
-            "extreme fear (10)"
-          ]
-        },
-        {
-          "asset": "SOL",
-          "price_usd": 59.16,
-          "change_24h_pct": -4.15,
-          "action": "watch",
-          "confidence": 0.45,
-          "reasoning": [
-            "extreme fear (10)"
-          ]
-        }
-      ],
-      "reddit_sentiment": {
-        "post_count": 0,
-        "avg_score": 0,
-        "top_topics": []
-      },
-      "disclaimer": "AI-generated analysis for informational purposes only. Not financial advice. Human reviews all signals before any action. No automated trading.",
-      "model": "rule-based-v1",
-      "period": "evening"
     }
   }
 }
