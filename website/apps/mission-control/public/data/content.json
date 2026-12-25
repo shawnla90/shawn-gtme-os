@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-24T05:00:30.000Z",
+  "generated": "2026-12-25T05:00:28.000Z",
   "totals": {
-    "total_content": 632,
+    "total_content": 633,
     "total_drafts": 132,
-    "total_final": 500,
-    "total_words": 480846,
+    "total_final": 501,
+    "total_words": 481497,
     "platforms_active": 6,
     "cross_platform_groups": 37,
     "series_count": 4
@@ -12,9 +12,9 @@
   "pipeline": {
     "nio-log": {
       "draft": 0,
-      "final": 193,
-      "total": 193,
-      "words": 131874
+      "final": 194,
+      "total": 194,
+      "words": 132525
     },
     "website": {
       "draft": 1,
@@ -48,6 +48,17 @@
     }
   },
   "recent": [
+    {
+      "platform": "nio-log",
+      "title": "RUNNING. DAY ONE HUNDRED AND TWENTY",
+      "slug": "2026-12-24",
+      "date": "2026-12-24",
+      "stage": "final",
+      "pillar": null,
+      "arc": null,
+      "word_count": 651,
+      "file_path": "content/nio-log/2026-12-24.md"
+    },
     {
       "platform": "nio-log",
       "title": "RUNNING. DAY ONE HUNDRED AND TWENTY",
@@ -586,17 +597,6 @@
       "arc": null,
       "word_count": 614,
       "file_path": "content/nio-log/2026-11-01.md"
-    },
-    {
-      "platform": "nio-log",
-      "title": "RUNNING. SEVENTY-FOUR CONSECUTIVE D-GRADES. HAPPY HALLOWEEN.",
-      "slug": "2026-10-31",
-      "date": "2026-10-31",
-      "stage": "final",
-      "pillar": null,
-      "arc": null,
-      "word_count": 611,
-      "file_path": "content/nio-log/2026-10-31.md"
     }
   ],
   "series": [
@@ -1149,6 +1149,14 @@
   ],
   "dailyStats": [
     {
+      "date": "2026-12-24",
+      "grade": "D",
+      "score": 13,
+      "words": 5355,
+      "shipped": 0,
+      "cost": 0.0
+    },
+    {
       "date": "2026-12-23",
       "grade": "D",
       "score": 14,
@@ -1248,14 +1256,6 @@
       "date": "2026-12-11",
       "grade": "D",
       "score": 13,
-      "words": 5340,
-      "shipped": 0,
-      "cost": 0.0
-    },
-    {
-      "date": "2026-12-10",
-      "grade": "D",
-      "score": 14,
       "words": 5340,
       "shipped": 0,
       "cost": 0.0
