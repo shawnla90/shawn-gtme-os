@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25T05:06:46.307Z",
+  "generated": "2026-12-26T05:08:00.910Z",
   "system": {
     "status": "online",
     "uptime": "live",
@@ -12,16 +12,11 @@
   },
   "calendar": [
     {
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "events": [
         {
           "time": "8:00 AM",
           "event": "nio.terminal blog generation",
-          "type": "automated"
-        },
-        {
-          "time": "6:00 AM",
-          "event": "Morning briefing scan",
           "type": "automated"
         },
         {
