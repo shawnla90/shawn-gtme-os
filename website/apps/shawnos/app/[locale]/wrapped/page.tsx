@@ -50,7 +50,7 @@ export default async function WrappedPage({ params }: Props) {
             days left in it, too.
           </p>
           <p>
-            API value is what the same tokens would cost at list price. Apart from some API use early in the year, I paid for plans.
+            API value is what the same tokens would cost at list price. I mainly run on flat monthly plans, so treat it as a yardstick.
           </p>
         </section>
       </WrappedView>
