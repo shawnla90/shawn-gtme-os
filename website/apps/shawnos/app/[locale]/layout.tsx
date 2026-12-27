@@ -21,6 +21,10 @@ export const metadata: Metadata = {
 
 const themeScript = `(function(){try{var t=localStorage.getItem('shawnos-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','dark')}})();`
 
+// A shared /wrapped link carries someone's totals after the #. Set them aside and reload on the bare address before any analytics
+// script runs: changing the address alone leaves the full link in performance.getEntries(), where a tracker can read it.
+const wrappedLinkScript = `(function(){if(location.hash.indexOf('#w=')===0){try{sessionStorage.setItem('wrapped',location.hash.slice(3))}catch(e){}window.stop();history.replaceState(null,'',location.pathname+location.search);location.reload()}})();`
+
 const SITE_URL = 'https://shawnos.ai'
 
 const jetbrains = JetBrains_Mono({
@@ -196,6 +200,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     <html lang={locale} dir={dir} className={`${jetbrains.variable} ${bricolage.variable} ${newsreader.variable} ${inter.variable} ${spaceGrotesk.variable} ${locale === 'he' ? heebo.variable : ''} ${locale === 'zh' ? notoSansSC.variable : ''} ${locale === 'ja' ? notoSansJP.variable : ''}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: wrappedLinkScript }} />
         <script async src="https://p.midbound.click/Yvy2M9X0v59ygzOV0tP2tNSRyJnzOGyk" />
       </head>
       <body>
