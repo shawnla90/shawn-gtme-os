@@ -171,16 +171,6 @@ export const CRON_REGISTRY: CronJob[] = [
     stderrLog: `${HOME}/shawn-gtme-os/data/daily-log/contentos-optimizer-stderr.log`,
   },
   {
-    id: 'crypto-signal',
-    label: 'com.shawnos.crypto-signal',
-    name: 'Crypto Signals',
-    system: 'gtme',
-    plistPath: `${LA}/com.shawnos.crypto-signal.plist`,
-    schedule: '7 AM + 5:30 PM',
-    scriptPath: `bash ${HOME}/shawn-gtme-os/scripts/crypto/deploy_signals.sh`,
-    stdoutLog: `${HOME}/.logs/crypto-signal.log`,
-  },
-  {
     id: 'linkedin-posts',
     label: 'com.shawnos.linkedin-posts',
     name: 'LinkedIn Posts',

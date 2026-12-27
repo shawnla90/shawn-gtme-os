@@ -52,15 +52,6 @@ export const repos: Repo[] = [
     tags: ['AI agent', 'SQLite', 'SSE', 'evolution'],
     dateAdded: '2026-02-20',
   },
-  {
-    name: 'Crypto OS',
-    description: 'AI-powered crypto signal analyzer. $100 budget. Cyborg model: AI analyzes, I decide, I execute. Twice-daily signals auto-deployed to a live dashboard.',
-    url: 'https://github.com/shawnla90/crypto-os',
-    projectUrl: 'https://shawnos.ai/lab/crypto',
-    category: 'projects',
-    tags: ['Python', 'CoinGecko', 'signals', 'build-in-public'],
-    dateAdded: '2026-03-15',
-  },
 
   // ── mine — open source repos ──
   {
@@ -71,15 +62,6 @@ export const repos: Repo[] = [
     tags: ['methodology', 'ADHD', 'cognitive'],
     featured: true,
     dateAdded: '2026-03-14',
-  },
-  {
-    name: 'crypto-os',
-    description: '$100 crypto journey built in public. Signal methodology, sanitized examples, cyborg model documentation, and free API resources.',
-    url: 'https://github.com/shawnla90/crypto-os',
-    projectUrl: 'https://shawnos.ai/lab/crypto',
-    category: 'mine',
-    tags: ['crypto', 'signals', 'build-in-public'],
-    dateAdded: '2026-03-15',
   },
   {
     name: 'website-with-soul',
