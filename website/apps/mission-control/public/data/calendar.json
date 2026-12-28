@@ -1,6 +1,83 @@
 {
-  "generated": "2026-12-27T05:07:09.711Z",
+  "generated": "2026-12-28T05:07:00.905Z",
   "events": [
+    {
+      "id": "commit-ab3961f",
+      "title": "content: publish AI game-building playbook (#157)",
+      "type": "system",
+      "datetime": "2026-12-27T22:08:05-05:00",
+      "status": "completed",
+      "description": "content: publish AI game-building playbook (#157)",
+      "metadata": {
+        "commitHash": "ab3961f"
+      }
+    },
+    {
+      "id": "commit-5132035",
+      "title": "shawnos: remove the crypto page and retire the signal bot",
+      "type": "system",
+      "datetime": "2026-12-27T18:26:39-05:00",
+      "status": "completed",
+      "description": "shawnos: remove the crypto page and retire the signal bot",
+      "metadata": {
+        "commitHash": "5132035"
+      }
+    },
+    {
+      "id": "commit-20a68c9",
+      "title": "feat: nio.log 2026-12-27 — automated daily post",
+      "type": "milestone",
+      "datetime": "2026-12-27T08:01:03-05:00",
+      "status": "completed",
+      "description": "feat: nio.log 2026-12-27 — automated daily post",
+      "metadata": {
+        "commitHash": "20a68c9"
+      }
+    },
+    {
+      "id": "commit-d61f444",
+      "title": "chore(crypto): morning signal update 2026-12-27",
+      "type": "system",
+      "datetime": "2026-12-27T07:00:13-05:00",
+      "status": "completed",
+      "description": "chore(crypto): morning signal update 2026-12-27",
+      "metadata": {
+        "commitHash": "d61f444"
+      }
+    },
+    {
+      "id": "commit-8fcaacc",
+      "title": "chore: daily tracker scan 2026-12-26",
+      "type": "system",
+      "datetime": "2026-12-27T00:07:10-05:00",
+      "status": "completed",
+      "description": "chore: daily tracker scan 2026-12-26",
+      "metadata": {
+        "commitHash": "8fcaacc"
+      }
+    },
+    {
+      "id": "commit-b547b2b",
+      "title": "shawnos: correct the API value note on /wrapped",
+      "type": "system",
+      "datetime": "2026-12-27T00:05:57-05:00",
+      "status": "completed",
+      "description": "shawnos: correct the API value note on /wrapped",
+      "metadata": {
+        "commitHash": "b547b2b"
+      }
+    },
+    {
+      "id": "commit-4c31176",
+      "title": "shawnos: /wrapped, AI Wrapped 2026 card and a tool to make y",
+      "type": "system",
+      "datetime": "2026-12-27T00:03:46-05:00",
+      "status": "completed",
+      "description": "shawnos: /wrapped, AI Wrapped 2026 card and a tool to make your own",
+      "metadata": {
+        "commitHash": "4c31176"
+      }
+    },
     {
       "id": "commit-f81e754",
       "title": "chore(crypto): evening signal update 2026-12-26",
@@ -44,57 +121,13 @@
       "metadata": {
         "commitHash": "924e77a"
       }
-    },
-    {
-      "id": "commit-f360a25",
-      "title": "chore: contentos optimizer - 1 improvements (2026-12-26)",
-      "type": "system",
-      "datetime": "2026-12-25T23:01:56-05:00",
-      "status": "completed",
-      "description": "chore: contentos optimizer - 1 improvements (2026-12-26)",
-      "metadata": {
-        "commitHash": "f360a25"
-      }
-    },
-    {
-      "id": "commit-b46d28a",
-      "title": "chore(crypto): evening signal update 2026-12-25",
-      "type": "system",
-      "datetime": "2026-12-25T17:30:13-05:00",
-      "status": "completed",
-      "description": "chore(crypto): evening signal update 2026-12-25",
-      "metadata": {
-        "commitHash": "b46d28a"
-      }
-    },
-    {
-      "id": "commit-fc63c80",
-      "title": "feat: nio.log 2026-12-25 — automated daily post",
-      "type": "milestone",
-      "datetime": "2026-12-25T08:02:17-05:00",
-      "status": "completed",
-      "description": "feat: nio.log 2026-12-25 — automated daily post",
-      "metadata": {
-        "commitHash": "fc63c80"
-      }
-    },
-    {
-      "id": "commit-569d8b6",
-      "title": "chore(crypto): morning signal update 2026-12-25",
-      "type": "system",
-      "datetime": "2026-12-25T07:00:14-05:00",
-      "status": "completed",
-      "description": "chore(crypto): morning signal update 2026-12-25",
-      "metadata": {
-        "commitHash": "569d8b6"
-      }
     }
   ],
   "stats": {
-    "totalEvents": 8,
-    "completedEvents": 8,
+    "totalEvents": 11,
+    "completedEvents": 11,
     "scheduledEvents": 0,
-    "deploymentsThisWeek": 8,
+    "deploymentsThisWeek": 11,
     "upcomingCronJobs": 0
   }
 }
