@@ -1,6 +1,39 @@
 {
-  "generated": "2026-12-29T05:07:35.183Z",
+  "generated": "2026-12-30T05:07:06.464Z",
   "events": [
+    {
+      "id": "commit-1acd9bb",
+      "title": "chore: contentos optimizer - 2 improvements (2026-12-30)",
+      "type": "system",
+      "datetime": "2026-12-29T23:04:49-05:00",
+      "status": "completed",
+      "description": "chore: contentos optimizer - 2 improvements (2026-12-30)",
+      "metadata": {
+        "commitHash": "1acd9bb"
+      }
+    },
+    {
+      "id": "commit-a3736d1",
+      "title": "feat: nio.log 2026-12-29 — automated daily post",
+      "type": "milestone",
+      "datetime": "2026-12-29T08:01:27-05:00",
+      "status": "completed",
+      "description": "feat: nio.log 2026-12-29 — automated daily post",
+      "metadata": {
+        "commitHash": "a3736d1"
+      }
+    },
+    {
+      "id": "commit-6881c87",
+      "title": "chore: daily tracker scan 2026-12-28",
+      "type": "system",
+      "datetime": "2026-12-29T00:07:35-05:00",
+      "status": "completed",
+      "description": "chore: daily tracker scan 2026-12-28",
+      "metadata": {
+        "commitHash": "6881c87"
+      }
+    },
     {
       "id": "commit-fb72906",
       "title": "chore: contentos optimizer - 1 improvements (2026-12-29)",
@@ -22,79 +55,13 @@
       "metadata": {
         "commitHash": "5fb8f94"
       }
-    },
-    {
-      "id": "commit-d6f0d9c",
-      "title": "chore: daily tracker scan 2026-12-27",
-      "type": "system",
-      "datetime": "2026-12-28T00:07:01-05:00",
-      "status": "completed",
-      "description": "chore: daily tracker scan 2026-12-27",
-      "metadata": {
-        "commitHash": "d6f0d9c"
-      }
-    },
-    {
-      "id": "commit-ab3961f",
-      "title": "content: publish AI game-building playbook (#157)",
-      "type": "system",
-      "datetime": "2026-12-27T22:08:05-05:00",
-      "status": "completed",
-      "description": "content: publish AI game-building playbook (#157)",
-      "metadata": {
-        "commitHash": "ab3961f"
-      }
-    },
-    {
-      "id": "commit-5132035",
-      "title": "shawnos: remove the crypto page and retire the signal bot",
-      "type": "system",
-      "datetime": "2026-12-27T18:26:39-05:00",
-      "status": "completed",
-      "description": "shawnos: remove the crypto page and retire the signal bot",
-      "metadata": {
-        "commitHash": "5132035"
-      }
-    },
-    {
-      "id": "commit-20a68c9",
-      "title": "feat: nio.log 2026-12-27 — automated daily post",
-      "type": "milestone",
-      "datetime": "2026-12-27T08:01:03-05:00",
-      "status": "completed",
-      "description": "feat: nio.log 2026-12-27 — automated daily post",
-      "metadata": {
-        "commitHash": "20a68c9"
-      }
-    },
-    {
-      "id": "commit-d61f444",
-      "title": "chore(crypto): morning signal update 2026-12-27",
-      "type": "system",
-      "datetime": "2026-12-27T07:00:13-05:00",
-      "status": "completed",
-      "description": "chore(crypto): morning signal update 2026-12-27",
-      "metadata": {
-        "commitHash": "d61f444"
-      }
-    },
-    {
-      "id": "commit-8fcaacc",
-      "title": "chore: daily tracker scan 2026-12-26",
-      "type": "system",
-      "datetime": "2026-12-27T00:07:10-05:00",
-      "status": "completed",
-      "description": "chore: daily tracker scan 2026-12-26",
-      "metadata": {
-        "commitHash": "8fcaacc"
-      }
     }
   ],
   "stats": {
-    "totalEvents": 8,
-    "completedEvents": 8,
+    "totalEvents": 5,
+    "completedEvents": 5,
     "scheduledEvents": 0,
-    "deploymentsThisWeek": 8,
+    "deploymentsThisWeek": 5,
     "upcomingCronJobs": 0
   }
 }
