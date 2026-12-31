@@ -1,4 +1,4 @@
-import { STAGES, drawCritter, stageFor } from './critters'
+import { AT, LINES, drawCritter, lineOf, stageFor } from './critters'
 import { dayLabel, money, share, short, totals, type Wrapped } from './wrappedData'
 
 const CLAY = '#d97757'
@@ -57,9 +57,10 @@ export function drawCard(ctx: CanvasRenderingContext2D, w: Wrapped, f: Fonts, cr
   // the companion stands on a dark shelf
   ctx.fillStyle = INK
   ctx.fillRect(0, 852, 1080, 498)
-  drawCritter(ctx, creature, 770, 856, 390)
-  text(ctx, STAGES[stage].name, 64, 760, big(64))
-  text(ctx, `stage ${stage + 1} of ${STAGES.length}`, 64, 806, mono(28))
+  drawCritter(ctx, creature, 770, 856, 390, 474)
+  const kind = LINES[lineOf(w)]
+  text(ctx, kind.names[stage], 64, 760, big(64))
+  text(ctx, stage && w.c?.[1] ? kind.who : `stage ${stage + 1} of ${AT.length}`, 64, 806, mono(28))
 
   kindsBar(ctx, t.kinds, t.tokens, 64, 906, 952, 40)
   const labels = ['input', 'output', 'cached, read', 'cached, written']
@@ -99,7 +100,7 @@ export function drawPreview(ctx: CanvasRenderingContext2D, w: Wrapped, f: Fonts,
   const number = short(t.tokens)
   text(ctx, number, 46, 334, big(fit(ctx, number, 690, 260, big)))
   text(ctx, 'tokens', 56, 404, big(50))
-  drawCritter(ctx, creature, 950, 474, 370)
+  drawCritter(ctx, creature, 950, 474, 370, 430)
   kindsBar(ctx, t.kinds, t.tokens, 56, 506, 1088, 26)
   text(ctx, `${share(t.kinds[2], t.tokens)} read from cache  /  ${money(t.usd)} at API list price`, 56, 584, mono(24), CREAM)
   text(ctx, 'shawnos.ai/wrapped', 1144, 584, mono(24), CLAY, 'right')

@@ -2,16 +2,15 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { KIND_TONES, drawCard } from './card'
-import { STAGES, loadCritter, stageFor } from './critters'
+import { AT, LAST, LINES, critterSrc, isLine, lineOf, loadCritter, stageFor, type Line } from './critters'
 import { KINDS, MONTHS, SHAWN, dayLabel, decode, encode, money, parse, share, short, totals, type Wrapped } from './wrappedData'
 
 const TOOL_TONES = ['#d97757', 'var(--aura)', 'color-mix(in srgb, var(--text-primary) 62%, transparent)', '#f4b183', 'var(--text-muted)']
 const COMMANDS = 'curl -O https://shawnos.ai/wrapped/ai-wrapped.mjs\nnode ai-wrapped.mjs --name "Your Name"'
 
-function Critter({ stage, height, reached = true }: { stage: number; height: number; reached?: boolean }) {
-  const { name, src, w, h } = STAGES[stage]
+function Critter({ line, stage, height, reached = true }: { line: Line; stage: number; height: number; reached?: boolean }) {
   // eslint-disable-next-line @next/next/no-img-element -- pixel art, must not be resampled
-  return <img src={src} alt={name} width={w} height={h} className="wr-critter" style={{ height, width: (height * w) / h, filter: reached ? undefined : 'grayscale(1) opacity(0.45)' }} />
+  return <img src={critterSrc(line, stage)} alt={LINES[line].names[stage]} className="wr-critter" style={{ height, width: 'auto', filter: reached ? undefined : 'grayscale(1) opacity(0.45)' }} />
 }
 
 function Card({ data }: { data: Wrapped }) {
@@ -22,7 +21,7 @@ function Card({ data }: { data: Wrapped }) {
     const css = getComputedStyle(document.documentElement)
     const f = { mono: `${css.getPropertyValue('--font-mono')}, monospace`, sans: `${css.getPropertyValue('--font-sans')}, sans-serif` }
     const fonts = Promise.allSettled([document.fonts.load(`800 100px ${f.sans}`), document.fonts.load(`700 30px ${f.mono}`), document.fonts.load(`500 30px ${f.mono}`)])
-    void Promise.all([loadCritter(stageFor(totals(data).tokens)), fonts]).then(([creature]) => {
+    void Promise.all([loadCritter(lineOf(data), stageFor(totals(data).tokens)), fonts]).then(([creature]) => {
       const ctx = ref.current?.getContext('2d')
       if (live && ctx) drawCard(ctx, data, f, creature)
     })
@@ -48,7 +47,7 @@ function Card({ data }: { data: Wrapped }) {
   }
   return (
     <div className="wr-card">
-      <canvas ref={ref} width={1080} height={1350} role="img" aria-label={`AI Wrapped ${data.year}: ${short(t.tokens)} tokens. Companion: ${STAGES[stageFor(t.tokens)].name}.`} />
+      <canvas ref={ref} width={1080} height={1350} role="img" aria-label={`AI Wrapped ${data.year}: ${short(t.tokens)} tokens. Companion: ${LINES[lineOf(data)].names[stageFor(t.tokens)]}.`} />
       <div className="wr-actions">
         <button type="button" onClick={download}>Download image</button>
         <button type="button" onClick={copy}>{copied ? 'Copied' : 'Copy link'}</button>
@@ -75,7 +74,7 @@ function Months({ data }: { data: Wrapped }) {
         {t.months.map((n, i) => (
           <li key={MONTHS[i]} aria-label={`${MONTHS[i]}: ${n ? short(n) : 'nothing on record'}`}>
             <div className="wr-stack">
-              {grown[i] !== null && <Critter stage={grown[i]} height={48} />}
+              {grown[i] !== null && <Critter line={lineOf(data)} stage={grown[i]} height={48} />}
               <span className="wr-val">{n ? short(n) : ''}</span>
               {[...t.tools].reverse().map((x) => {
                 const at = t.tools.findIndex((y) => y.name === x.name)
@@ -144,7 +143,8 @@ export function WrappedView({ children }: { children: ReactNode }) {
   const mine = data === SHAWN
   const t = totals(data)
   const stage = stageFor(t.tokens)
-  const next = STAGES[stage + 1]
+  const line = lineOf(data)
+  const kind = LINES[line]
   return (
     <>
       <header className="wr-head">
@@ -243,15 +243,26 @@ export function WrappedView({ children }: { children: ReactNode }) {
       <section className="wr-section">
         <h2>It eats tokens and grows</h2>
         <p>
-          {STAGES[stage].name}: {STAGES[stage].line}.
-          {next ? ` ${short(next.at - t.tokens)} to go until ${next.name}.` : ' That is the last stage.'}
+          Everyone starts with the same egg. How you work decides what hatches.
+          {data.c && data.c[1] > 0 && stage > 0 && ` ${mine ? 'Mine is' : 'This one is'} ${kind.who}: ${kind.why(data.c[1]).replace(/^[A-Z]/, (x) => x.toLowerCase())}.`}
+          {stage < LAST ? ` ${short(AT[stage + 1] - t.tokens)} to go until ${kind.names[stage + 1]}.` : ` ${kind.names[LAST]} is the last stage.`}
         </p>
         <ol className="wr-stages">
-          {STAGES.map((s, i) => (
-            <li key={s.name} data-now={i === stage || undefined}>
-              <Critter stage={i} height={Math.round(s.h * 0.75)} reached={i <= stage} />
-              <b>{s.name}</b>
-              <span>{s.at ? short(s.at, 0) : 'start'}</span>
+          {AT.map((at, i) => (
+            <li key={at} data-now={i === stage || undefined}>
+              <Critter line={line} stage={i} height={[48, 58, 72, 92, 112][i]} reached={i <= stage} />
+              <b>{kind.names[i]}</b>
+              <span>{at ? short(at, 0) : 'start'}</span>
+            </li>
+          ))}
+        </ol>
+        <h3 className="wr-kinds">What could hatch</h3>
+        <ol className="wr-stages">
+          {Object.keys(LINES).filter(isLine).map((l) => (
+            <li key={l} data-now={l === line || undefined}>
+              <Critter line={l} stage={LAST} height={92} />
+              <b>{LINES[l].who}</b>
+              <span>{LINES[l].rule}</span>
             </li>
           ))}
         </ol>
@@ -260,8 +271,8 @@ export function WrappedView({ children }: { children: ReactNode }) {
       <section className="wr-section" id="make-yours">
         <h2>Make yours</h2>
         <p>
-          Paste this into Terminal, or ask Claude Code or Codex to run it for you. It reads the logs on your computer, makes your own animated Wrapped
-          you can save as a video, and gives you a link to your card. It needs Node 18 or newer and sends nothing anywhere.
+          Paste this into Terminal, or ask Claude Code or Codex to run it for you. It reads the logs on your computer, makes your own animated Wrapped,
+          with music, that you can save as a video, and gives you a link to your card. It needs Node 18 or newer and sends nothing anywhere.
         </p>
         <div className="wr-code">
           <pre>{COMMANDS}</pre>
@@ -279,6 +290,7 @@ export function WrappedView({ children }: { children: ReactNode }) {
         <ul className="wr-how">
           <li><b>Claude Code, Codex, omp</b> are picked up on their own.</li>
           <li><b>Cursor</b> keeps its counts online. Export the CSV from your Cursor dashboard and add <code>--cursor file.csv</code>.</li>
+          <li><b>Want another creature?</b> Add <code>--creature owl</code>, or dragon, fox, tortoise or wolf.</li>
           <li><b>Two computers?</b> Run it on both, then add <code>--add other.json</code> on one of them.</li>
         </ul>
         <p>

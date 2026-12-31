@@ -1,3 +1,4 @@
+import { isLine, type Line } from './critters'
 import shawn from './shawn-2026.json'
 
 /** What public/wrapped/ai-wrapped.mjs writes. k = [input, output, cache read, cache write]; m = 12 monthly totals. */
@@ -10,6 +11,8 @@ export type Wrapped = {
   models: [string, number][]
   peak: [string, number] | null
   estimated: number
+  /** which creature hatched, and the number that explains it */
+  c?: [Line, number]
 }
 
 export const SHAWN = shawn as unknown as Wrapped
@@ -61,6 +64,7 @@ export function parse(input: unknown): Wrapped | null {
     models: Array.isArray(o.models) ? o.models.filter(pair).slice(0, 6).map(([m, n]) => [m.slice(0, 40), n]) : [],
     peak: pair(o.peak) && /^\d{4}-(0[1-9]|1[0-2])-\d\d$/.test(o.peak[0]) ? o.peak : null,
     estimated: num(o.estimated) ? o.estimated : 0,
+    c: Array.isArray(o.c) && isLine(o.c[0]) && num(o.c[1]) ? [o.c[0], o.c[1]] : undefined,
   }
 }
 

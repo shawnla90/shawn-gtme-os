@@ -1,26 +1,36 @@
-/** The companion: one original dragon, five stages, grown by tokens. Same art as public/wrapped/ai-wrapped.mjs. */
-export type Stage = { name: string; at: number; line: string; src: string; w: number; h: number }
+import type { Wrapped } from './wrappedData'
 
-export const STAGES: Stage[] = [
-  { name: 'Egg', at: 0, line: 'warm to the touch', src: '/wrapped/creature-1.png', w: 52, h: 64 },
-  { name: 'Hatchling', at: 1e08, line: 'asks a lot of questions', src: '/wrapped/creature-2.png', w: 60, h: 76 },
-  { name: 'Drake', at: 1e09, line: 'remembers the whole conversation', src: '/wrapped/creature-3.png', w: 101, h: 96 },
-  { name: 'Dragon', at: 1e10, line: 'eats a codebase for breakfast', src: '/wrapped/creature-4.png', w: 168, h: 128 },
-  { name: 'Mega Dragon', at: 2.5e10, line: 'runs on cache reads and purple fire', src: '/wrapped/creature-5.png', w: 180, h: 160 },
-]
+/** The companions: everyone starts with the same egg, how you work decides what hatches. Same art as public/wrapped/ai-wrapped.mjs. */
+export const LINES = {
+  dragon: { who: 'The Sprinter', rule: 'a few huge days', why: (n: number) => `The biggest day was ${n}x a typical one`, names: ['Egg', 'Hatchling', 'Drake', 'Dragon', 'Mega Dragon'] },
+  owl: { who: 'The Night Owl', rule: 'works after dark', why: (n: number) => `${n}% ran between 10pm and 5am`, names: ['Egg', 'Owlet', 'Owl', 'Great Owl', 'Moon Owl'] },
+  fox: { who: 'The Shapeshifter', rule: 'switches between tools', why: (n: number) => `${n}% ran outside the main tool`, names: ['Egg', 'Pup', 'Fox', 'Fire Fox', 'Nine-Tails'] },
+  tortoise: { who: 'The Marathoner', rule: 'shows up every day', why: (n: number) => `Showed up on ${n}% of days`, names: ['Egg', 'Pebble', 'Tortoise', 'Stoneback', 'World Turtle'] },
+  wolf: { who: 'The Weekender', rule: 'builds on weekends', why: (n: number) => `${n}% ran on weekends`, names: ['Egg', 'Pup', 'Wolf', 'Dire Wolf', 'Storm Wolf'] },
+}
+export type Line = keyof typeof LINES
+export const isLine = (s: unknown): s is Line => typeof s === 'string' && Object.hasOwn(LINES, s)
 
-export const stageFor = (tokens: number) => STAGES.reduce((best, s, i) => (tokens >= s.at ? i : best), 0)
+/** Tokens needed for each stage. */
+export const AT = [0, 1e8, 1e9, 1e10, 2.5e10]
+export const LAST = AT.length - 1
+export const stageFor = (tokens: number) => AT.reduce((best, at, i) => (tokens >= at ? i : best), 0)
+
+/** Cards made before creatures were picked by habit all had the dragon. */
+export const lineOf = (w: Wrapped): Line => w.c?.[0] ?? 'dragon'
+export const critterSrc = (line: Line, stage: number) => (stage ? `/wrapped/${line}-${stage + 1}.png` : '/wrapped/egg.png')
 
 /** Loads one stage's art, ready to draw on a canvas. */
-export async function loadCritter(stage: number) {
+export async function loadCritter(line: Line, stage: number) {
   const img = new Image()
-  img.src = STAGES[stage].src
+  img.src = critterSrc(line, stage)
   await img.decode()
   return img
 }
 
-/** Draws it with its feet on `bottom`, centred on `cx`. */
-export function drawCritter(ctx: CanvasRenderingContext2D, img: HTMLImageElement, cx: number, bottom: number, height: number) {
+/** Draws it with its feet on `bottom`, centred on `cx`, no wider than `wide`. */
+export function drawCritter(ctx: CanvasRenderingContext2D, img: HTMLImageElement, cx: number, bottom: number, high: number, wide: number) {
+  const height = Math.min(high, (wide * img.height) / img.width)
   const width = (height * img.width) / img.height
   ctx.save()
   ctx.imageSmoothingEnabled = false
