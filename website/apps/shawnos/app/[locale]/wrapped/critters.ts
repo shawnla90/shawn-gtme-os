@@ -1,175 +1,29 @@
-/**
- * The companion: one original pixel creature, five stages, grown by tokens.
- * Each row is the left half; the right half is its mirror.
- * o outline, b body, l light, s shade, e eye, a accent, w white
- */
-export type Stage = { name: string; at: number; line: string; half: string[] }
+/** The companion: one original dragon, five stages, grown by tokens. Same art as public/wrapped/ai-wrapped.mjs. */
+export type Stage = { name: string; at: number; line: string; src: string; w: number; h: number }
 
 export const STAGES: Stage[] = [
-  {
-    name: 'Promptling',
-    at: 0,
-    line: 'an egg with one instruction in it',
-    half: [
-      '........',
-      '......oo',
-      '.....obl',
-      '....obll',
-      '...obbll',
-      '...obbbb',
-      '..obaabb',
-      '..obaabb',
-      '.obbbbbb',
-      '.obbbbba',
-      '.obbbbaa',
-      '.osbbbba',
-      '..osabbb',
-      '..ossbbb',
-      '...oosss',
-      '.....ooo',
-    ],
-  },
-  {
-    name: 'Tokit',
-    at: 1e8,
-    line: 'hatched, answers to its name',
-    half: [
-      '........',
-      '.oo.....',
-      '.obo....',
-      '.obaoooo',
-      '.obabbbb',
-      '.obbbbbb',
-      'obbbbbbb',
-      'obbweobb',
-      'obbeeobb',
-      'obbbbbbb',
-      'oabbbboo',
-      'osbbblll',
-      '.osbblll',
-      '.osbblll',
-      '..oobboo',
-      '...ooo..',
-    ],
-  },
-  {
-    name: 'Contexo',
-    at: 1e9,
-    line: 'remembers the whole conversation',
-    half: [
-      '..oo......',
-      '.oaao.....',
-      '.oaaao....',
-      '..oaabo...',
-      '...obboooo',
-      '...obbbbbb',
-      '..obbbbbbb',
-      '..obbwebbb',
-      '..obbeebbb',
-      '..obbbbbbb',
-      '..osabbboo',
-      '...osbbbbb',
-      '.oooobllll',
-      'obbbobaaaa',
-      'obbbobllll',
-      'osbbobaaaa',
-      '.osoobllll',
-      '..ooosbbbb',
-      '...obbbooo',
-      '...oooo...',
-    ],
-  },
-  {
-    name: 'Compactor',
-    at: 1e10,
-    line: 'folds a long day into one paragraph',
-    half: [
-      '....oo......',
-      '...oaao.....',
-      '...oaaaoo...',
-      '....oaabbooo',
-      '.....obbbbbb',
-      '....obbbbbbb',
-      '...obbbbbbbb',
-      '...obbwwebbb',
-      '...obbweebbb',
-      '...obbbbbbbb',
-      '...osbbbbooo',
-      '.oooosbbbbbb',
-      'obbbboooooob',
-      'obbbbbbollll',
-      'obbbbbobaaaa',
-      'osbbbbobllll',
-      'osbbbbobaaaa',
-      '.osbbbobllll',
-      '..osssobaaaa',
-      '...ooosbllll',
-      '....obsssbbb',
-      '....obbbbooo',
-      '...obbbbo...',
-      '...oooooo...',
-    ],
-  },
-  {
-    name: 'Cachemere',
-    at: 2.5e10,
-    line: 'mostly wool, and the wool is cache reads',
-    half: [
-      '.......ooo..ooo',
-      '.....oollloolll',
-      '....ollllllllll',
-      '...olllwwllllll',
-      '..oolllwlllllll',
-      '.oaaollllllllll',
-      'oaaaaolllllllll',
-      'oaaoaaoollooooo',
-      'oaooaaobbbbbbbb',
-      '.oaaaobbbbbbbbb',
-      '..oaoobbbwwebbb',
-      '...o.obbbweebbb',
-      '.oo..obbbbbbbbb',
-      'olloo.osbbbbooo',
-      'olllloosbbbbbbb',
-      'olllllloossbbbb',
-      'ollllllllloooob',
-      'olwlllllllllllo',
-      '.olllllwlllllll',
-      '.ollllllllllwll',
-      '..ollllllllllll',
-      '...oollllllllll',
-      '....osoolloolll',
-      '....osso.oo.ooo',
-      '....osso.......',
-      '....oooo.......',
-    ],
-  },
+  { name: 'Egg', at: 0, line: 'warm to the touch', src: '/wrapped/creature-1.png', w: 52, h: 64 },
+  { name: 'Hatchling', at: 1e08, line: 'asks a lot of questions', src: '/wrapped/creature-2.png', w: 60, h: 76 },
+  { name: 'Drake', at: 1e09, line: 'remembers the whole conversation', src: '/wrapped/creature-3.png', w: 101, h: 96 },
+  { name: 'Dragon', at: 1e10, line: 'eats a codebase for breakfast', src: '/wrapped/creature-4.png', w: 168, h: 128 },
+  { name: 'Mega Dragon', at: 2.5e10, line: 'runs on cache reads and purple fire', src: '/wrapped/creature-5.png', w: 180, h: 160 },
 ]
 
 export const stageFor = (tokens: number) => STAGES.reduce((best, s, i) => (tokens >= s.at ? i : best), 0)
 
-export const INK: Record<string, string> = {
-  o: '#1d1411',
-  b: '#f4b183',
-  l: '#fff1df',
-  s: '#c97a4e',
-  e: '#1d1411',
-  a: '#6d5ee9',
-  w: '#ffffff',
+/** Loads one stage's art, ready to draw on a canvas. */
+export async function loadCritter(stage: number) {
+  const img = new Image()
+  img.src = STAGES[stage].src
+  await img.decode()
+  return img
 }
 
-/** Draws a stage with its feet on `bottom`, centred on `cx`. Returns the drawn width. */
-export function drawCritter(ctx: CanvasRenderingContext2D, stage: number, cx: number, bottom: number, px: number, ghost?: string) {
-  const { half } = STAGES[stage]
-  const w = half[0].length
-  half.forEach((row, y) => {
-    for (let x = 0; x < w; x++) {
-      const c = row[x]
-      if (!c || c === '.') continue
-      ctx.fillStyle = ghost ?? INK[c]
-      const top = bottom - (half.length - y) * px
-      ctx.fillRect(cx - (w - x) * px, top, px, px)
-      ctx.fillRect(cx + (w - 1 - x) * px, top, px, px)
-    }
-  })
-  return w * 2 * px
+/** Draws it with its feet on `bottom`, centred on `cx`. */
+export function drawCritter(ctx: CanvasRenderingContext2D, img: HTMLImageElement, cx: number, bottom: number, height: number) {
+  const width = (height * img.width) / img.height
+  ctx.save()
+  ctx.imageSmoothingEnabled = false
+  ctx.drawImage(img, cx - width / 2, bottom - height, width, height)
+  ctx.restore()
 }

@@ -36,18 +36,19 @@ export default async function WrappedPage({ params }: Props) {
         <section className="wr-section">
           <h2>How I counted</h2>
           <p>
-            Add up the raw logs and you get about 36 billion. Claude Code writes one line per piece of a reply and repeats the token count on every line,
+            Add up the raw logs and you get about 41 billion. Claude Code writes one line per piece of a reply and repeats the token count on every line,
             so a plain sum counts the same reply about 2.4 times. Codex helpers start with a copy of their parent&apos;s total. Take both out and the year is{' '}
             {short(totals(SHAWN).tokens)}.
           </p>
           <p>
             About {short(SHAWN.estimated)} of that is an estimate. Claude Code deletes its logs after 30 days and I only started keeping them in July, so
-            February to June comes from its own summary with the repeats divided out. That puts the year between 25.6B and 28.8B. For Cursor in October
+            February to June comes from its own summary with the repeats divided out. That puts the year between 30.0B and 33.2B. For Cursor in October
             and November and for Codex in June, the totals are measured and the split between input, output and cache is not.
           </p>
           <p>
-            Missing completely: January, July 1 to 15, a good part of early March, and Cursor before October. The real number is higher. The year has a few
-            days left in it, too.
+            Missing: April 22 to May 14 and July 1 to 14. I typed over a thousand prompts in those weeks, but Claude Code had already deleted the logs.
+            January, everything I ran on my MacBook Neo, and Cursor before October are missing too. The real number is higher. Counted through
+            midday on December 31.
           </p>
           <p>
             API value is what the same tokens would cost at list price. I mainly run on flat monthly plans, so treat it as a yardstick.

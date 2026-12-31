@@ -39,7 +39,7 @@ function kindsBar(ctx: CanvasRenderingContext2D, kinds: number[], total: number,
 }
 
 /** Portrait card, 1080 x 1350: the size feeds show without cropping. */
-export function drawCard(ctx: CanvasRenderingContext2D, w: Wrapped, f: Fonts) {
+export function drawCard(ctx: CanvasRenderingContext2D, w: Wrapped, f: Fonts, creature: HTMLImageElement) {
   const t = totals(w)
   const stage = stageFor(t.tokens)
   const big = (px: number) => `800 ${px}px ${f.sans}`
@@ -57,8 +57,7 @@ export function drawCard(ctx: CanvasRenderingContext2D, w: Wrapped, f: Fonts) {
   // the companion stands on a dark shelf
   ctx.fillStyle = INK
   ctx.fillRect(0, 852, 1080, 498)
-  const px = Math.floor(380 / STAGES[stage].half.length)
-  drawCritter(ctx, stage, 800, 852, px)
+  drawCritter(ctx, creature, 770, 856, 390)
   text(ctx, STAGES[stage].name, 64, 760, big(64))
   text(ctx, `stage ${stage + 1} of ${STAGES.length}`, 64, 806, mono(28))
 
@@ -88,9 +87,8 @@ export function drawCard(ctx: CanvasRenderingContext2D, w: Wrapped, f: Fonts) {
 }
 
 /** Link preview, 1200 x 630. */
-export function drawPreview(ctx: CanvasRenderingContext2D, w: Wrapped, f: Fonts) {
+export function drawPreview(ctx: CanvasRenderingContext2D, w: Wrapped, f: Fonts, creature: HTMLImageElement) {
   const t = totals(w)
-  const stage = stageFor(t.tokens)
   const big = (px: number) => `800 ${px}px ${f.sans}`
   const mono = (px: number, weight = 500) => `${weight} ${px}px ${f.mono}`
   ctx.textBaseline = 'alphabetic'
@@ -101,7 +99,7 @@ export function drawPreview(ctx: CanvasRenderingContext2D, w: Wrapped, f: Fonts)
   const number = short(t.tokens)
   text(ctx, number, 46, 334, big(fit(ctx, number, 690, 260, big)))
   text(ctx, 'tokens', 56, 404, big(50))
-  drawCritter(ctx, stage, 960, 470, Math.floor(370 / STAGES[stage].half.length))
+  drawCritter(ctx, creature, 950, 474, 370)
   kindsBar(ctx, t.kinds, t.tokens, 56, 506, 1088, 26)
   text(ctx, `${share(t.kinds[2], t.tokens)} read from cache  /  ${money(t.usd)} at API list price`, 56, 584, mono(24), CREAM)
   text(ctx, 'shawnos.ai/wrapped', 1144, 584, mono(24), CLAY, 'right')

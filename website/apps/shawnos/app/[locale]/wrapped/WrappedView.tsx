@@ -2,23 +2,16 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { KIND_TONES, drawCard } from './card'
-import { STAGES, drawCritter, stageFor } from './critters'
+import { STAGES, loadCritter, stageFor } from './critters'
 import { KINDS, MONTHS, SHAWN, dayLabel, decode, encode, money, parse, share, short, totals, type Wrapped } from './wrappedData'
 
 const TOOL_TONES = ['#d97757', 'var(--aura)', 'color-mix(in srgb, var(--text-primary) 62%, transparent)', '#f4b183', 'var(--text-muted)']
 const COMMANDS = 'curl -O https://shawnos.ai/wrapped/ai-wrapped.mjs\nnode ai-wrapped.mjs --name "Your Name"'
 
 function Critter({ stage, height, reached = true }: { stage: number; height: number; reached?: boolean }) {
-  const ref = useRef<HTMLCanvasElement>(null)
-  const { half, name } = STAGES[stage]
-  const w = half[0].length * 2
-  useEffect(() => {
-    const ctx = ref.current?.getContext('2d')
-    if (!ctx) return
-    ctx.clearRect(0, 0, w, half.length)
-    drawCritter(ctx, stage, w / 2, half.length, 1, reached ? undefined : '#8b8580')
-  }, [stage, reached, w, half.length])
-  return <canvas ref={ref} width={w} height={half.length} role="img" aria-label={name} className="wr-critter" style={{ height, width: (height * w) / half.length }} />
+  const { name, src, w, h } = STAGES[stage]
+  // eslint-disable-next-line @next/next/no-img-element -- pixel art, must not be resampled
+  return <img src={src} alt={name} width={w} height={h} className="wr-critter" style={{ height, width: (height * w) / h, filter: reached ? undefined : 'grayscale(1) opacity(0.45)' }} />
 }
 
 function Card({ data }: { data: Wrapped }) {
@@ -28,11 +21,11 @@ function Card({ data }: { data: Wrapped }) {
     let live = true
     const css = getComputedStyle(document.documentElement)
     const f = { mono: `${css.getPropertyValue('--font-mono')}, monospace`, sans: `${css.getPropertyValue('--font-sans')}, sans-serif` }
-    const paint = () => {
+    const fonts = Promise.allSettled([document.fonts.load(`800 100px ${f.sans}`), document.fonts.load(`700 30px ${f.mono}`), document.fonts.load(`500 30px ${f.mono}`)])
+    void Promise.all([loadCritter(stageFor(totals(data).tokens)), fonts]).then(([creature]) => {
       const ctx = ref.current?.getContext('2d')
-      if (live && ctx) drawCard(ctx, data, f)
-    }
-    Promise.all([document.fonts.load(`800 100px ${f.sans}`), document.fonts.load(`700 30px ${f.mono}`), document.fonts.load(`500 30px ${f.mono}`)]).then(paint, paint)
+      if (live && ctx) drawCard(ctx, data, f, creature)
+    })
     return () => {
       live = false
     }
@@ -256,7 +249,7 @@ export function WrappedView({ children }: { children: ReactNode }) {
         <ol className="wr-stages">
           {STAGES.map((s, i) => (
             <li key={s.name} data-now={i === stage || undefined}>
-              <Critter stage={i} height={s.half.length * 4} reached={i <= stage} />
+              <Critter stage={i} height={Math.round(s.h * 0.75)} reached={i <= stage} />
               <b>{s.name}</b>
               <span>{s.at ? short(s.at, 0) : 'start'}</span>
             </li>
@@ -267,8 +260,8 @@ export function WrappedView({ children }: { children: ReactNode }) {
       <section className="wr-section" id="make-yours">
         <h2>Make yours</h2>
         <p>
-          Paste this into Terminal, or ask Claude Code or Codex to run it for you. It reads the logs on your computer, prints your sheet and gives you
-          a link to your card. It needs Node 18 or newer and sends nothing anywhere.
+          Paste this into Terminal, or ask Claude Code or Codex to run it for you. It reads the logs on your computer, makes your own animated Wrapped
+          you can save as a video, and gives you a link to your card. It needs Node 18 or newer and sends nothing anywhere.
         </p>
         <div className="wr-code">
           <pre>{COMMANDS}</pre>
